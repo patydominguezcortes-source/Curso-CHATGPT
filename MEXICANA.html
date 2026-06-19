@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selección Mexicana - ¡Vamos México!</title>
+    <style>
+        :root {
+            /* Paleta extraída e inspirada directamente de la imagen mexico.jpg */
+            --verde-mexico: #006847;       /* Verde bandera / fondo del póster */
+            --verde-brillante: #008f5a;   /* Tono verde más claro de iluminación */
+            --blanco: #ffffff;            /* Color de la tipografía principal */
+            --rojo-mexico: #ce1126;       /* Detalle complementario oficial */
+            --gris-oscuro: #1a1a1a;
+            --gris-claro: #f4f5f7;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial Black', sans-serif, 'Segoe UI';
+        }
+
+        body {
+            background-color: var(--gris-claro);
+            color: var(--gris-oscuro);
+            line-height: 1.6;
+        }
+
+        /* BARRA DE NAVEGACIÓN */
+        header {
+            background-color: var(--verde-mexico);
+            color: var(--blanco);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 5px solid var(--rojo-mexico);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* CONFIGURACIÓN DE LA IMAGEN COMO LOGOTIPO DEL SITIO */
+        .logo-sitio {
+            height: 65px;
+            width: auto;
+            border-radius: 4px;
+            border: 2px solid var(--blanco);
+            object-fit: cover;
+        }
+
+        .brand-name {
+            font-size: 22px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--blanco);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: var(--rojo-mexico);
+            border-radius: 4px;
+        }
+
+        /* SECCIÓN HERO (PRINCIPAL) */
+        .hero {
+            position: relative;
+            /* Combina un gradiente basado en los verdes del póster y la imagen de fondo */
+            background: linear-gradient(135deg, rgba(0, 104, 71, 0.9) 40%, rgba(0, 143, 90, 0.7)), url('mexico.jpg') no-repeat center center/cover;
+            height: 55vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--blanco);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0px var(--rojo-mexico), 5px 5px 15px rgba(0,0,0,0.5);
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-family: 'Segoe UI', sans-serif;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        .btn-principal {
+            background-color: var(--blanco);
+            color: var(--verde-mexico);
+            padding: 14px 32px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .btn-principal:hover {
+            background-color: var(--rojo-mexico);
+            color: var(--blanco);
+            transform: scale(1.05);
+        }
+
+        /* SECCIÓN CONTENIDO */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .seccion-titulo {
+            font-size: 28px;
+            color: var(--verde-mexico);
+            margin-bottom: 30px;
+            border-left: 6px solid var(--rojo-mexico);
+            padding-left: 15px;
+            text-transform: uppercase;
+        }
+
+        .grid-noticias {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--blanco);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-body h3 {
+            color: var(--verde-mexico);
+            margin-bottom: 12px;
+            font-size: 20px;
+        }
+
+        /* PIE DE PÁGINA */
+        footer {
+            background-color: var(--gris-oscuro);
+            color: var(--blanco);
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            border-top: 5px solid var(--verde-mexico);
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <img src="mexico.jpg" alt="México Logotipo" class="logo-sitio">
+            <span class="brand-name">Selección Nacional</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Calendario</a></li>
+                <li><a href="#">Plantel</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>¡VAMOS MÉXICO!</h1>
+        <p>Inspirados en la pasión del fútbol nacional</p>
+        <a href="#" class="btn-principal">Ver Calendario</a>
+    </section>
+
+    <main class="container">
+        <h2 class="seccion-titulo">Próximos Encuentros y Novedades</h2>
+        <div class="grid-noticias">
+            <div class="card">
+                <div class="card-body">
+                    <h3>Camino a la Victoria</h3>
+                    <p>Toda la preparación técnica y física de la selección nacional de cara a las eliminatorias.</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <h3>Siente los Colores</h3>
+                    <p>Adquiere los productos oficiales inspirados en el diseño tradicional y el verde emblemático del póster.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Sitio Web Oficial de Aficionados. Diseñado en armonía cromática con mexico.jpg.</p>
+    </footer>
+
+</body>
+</html>
